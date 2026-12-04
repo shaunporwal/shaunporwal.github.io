@@ -12,6 +12,7 @@ Short PR-specific plans and implementation records for the personal site.
 
 | Doc | Description |
 |-----|-------------|
+| [PR 19: Remove the Client Revenue Figure](./archive/19-drop-client-revenue-figure.md) | The resume page and PDF no longer state ChemInventory order volume; a test bars money amounts in the record |
 | [PR 18: uv-only backlog](./archive/18-uv-only-backlog.md) | Start `make` and the tests workflow Python only through uv |
 | [PR 16: Styled Resume, One Source for the Page and the PDF](./archive/16-resume-styled.md) | A designed resume on the screen and in a two-page Letter PDF, with a check that the PDF carries the record |
 | [PR 13: Resume in the Site Theme, With a PDF Download](./archive/13-resume-in-theme.md) | The resume page uses the site header, footer and theme, and the publish step prints a PDF from it |

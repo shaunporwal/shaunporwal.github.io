@@ -16,7 +16,7 @@ Location: Metuchen, NJ | Email: shaun.porwal@gmail.com | Website: [shaunporwal.c
 ### Junto Technologies — Founder & Engineer
 March 2026 to Present | Metuchen, NJ
 
-- Built full-stack (design, client, server, database, authentication) chemical inventory management system (cheminventory.co); manages version-controlled regulatory compliance documents; $1M+ in yearly order lifecycle provenance
+- Built full-stack (design, client, server, database, authentication) chemical inventory management system (cheminventory.co); manages version-controlled regulatory compliance documents; tracks order lifecycle provenance
 - Architected a self-hosted, autonomous multi-agent AI swarm — Tailscale-networked device fleet (NVIDIA Spark/DGX, Mac mini, Raspberry Pi) serving local LLMs via vLLM/llama.cpp — with parallel sub-agents on a shared task queue, persistent cross-session memory, a self-improving skill library, cron-scheduled autonomous runs, promptfoo-driven evals, a custom fleet-monitoring dashboard (Glances-based, plain HTML/CSS), and Apple Watch dictation for remote control over Telegram; used it to run market research, competitive analysis, and go-to-market strategy for the business
 - Standardizing processes at a specialty chemicals company to achieve International Organization for Standardization (ISO) certification
 - Served as translator (Mandarin/English) at CPHI Shanghai 2026 for a specialty chemicals company

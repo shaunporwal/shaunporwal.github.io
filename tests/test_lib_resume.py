@@ -24,7 +24,7 @@ class TestRenderHtml(unittest.TestCase):
         )
 
     def test_bold_renders_strong_tag(self):
-        self.assertEqual(render_html("Delivered **$1M+** in value"), "Delivered <strong>$1M+</strong> in value")
+        self.assertEqual(render_html("Delivered **10x** faster"), "Delivered <strong>10x</strong> faster")
 
     def test_bold_content_is_escaped(self):
         self.assertEqual(render_html("**A & B**"), "<strong>A &amp; B</strong>")
@@ -71,7 +71,7 @@ class TestRenderText(unittest.TestCase):
         self.assertEqual(render_text("A & B"), "A & B")
 
     def test_bold_markers_are_stripped(self):
-        self.assertEqual(render_text("Delivered **$1M+** in value"), "Delivered $1M+ in value")
+        self.assertEqual(render_text("Delivered **10x** faster"), "Delivered 10x faster")
 
     def test_italic_markers_are_stripped(self):
         self.assertEqual(render_text("in *Aeolosoma viride* today"), "in Aeolosoma viride today")
