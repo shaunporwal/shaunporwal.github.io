@@ -6,13 +6,13 @@ Short PR-specific plans and implementation records for the personal site.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 20: Adopt MIT + NO CLAUDE for project code](./20-mitnc-license.md) | Relicense project code. |
 | [PR 3: 3D Print Shop & Multi-Channel Sales Funnel](./3-3d-print-shop.md) | Add a static shop page backed by hosted Stripe checkout and cross-channel fulfillment |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 20: Adopt MIT + NO CLAUDE for project code](./archive/20-mitnc-license.md) | Relicense project code. |
 | [PR 19: Remove the Client Revenue Figure](./archive/19-drop-client-revenue-figure.md) | The resume page and PDF no longer state ChemInventory order volume; a test bars money amounts in the record |
 | [PR 18: uv-only backlog](./archive/18-uv-only-backlog.md) | Start `make` and the tests workflow Python only through uv |
 | [PR 16: Styled Resume, One Source for the Page and the PDF](./archive/16-resume-styled.md) | A designed resume on the screen and in a two-page Letter PDF, with a check that the PDF carries the record |
