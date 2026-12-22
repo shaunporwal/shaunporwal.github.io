@@ -6,7 +6,7 @@ Short PR-specific plans and implementation records for the personal site.
 
 | Doc | Description |
 |-----|-------------|
-| [Adopt MIT + NO CLAUDE for project code](./planned-mitnc-license.md) | Relicense project code. |
+| [PR 20: Adopt MIT + NO CLAUDE for project code](./20-mitnc-license.md) | Relicense project code. |
 | [PR 3: 3D Print Shop & Multi-Channel Sales Funnel](./3-3d-print-shop.md) | Add a static shop page backed by hosted Stripe checkout and cross-channel fulfillment |
 
 ### Archive
