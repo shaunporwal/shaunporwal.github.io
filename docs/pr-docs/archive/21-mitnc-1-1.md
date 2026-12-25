@@ -1,6 +1,6 @@
 # PR 21: Upgrade project license to MIT + No Capture
 
-Status: underway
+Status: done
 
 Branch: `chore/mitnc-1-1`
 
