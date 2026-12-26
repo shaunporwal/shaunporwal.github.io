@@ -1,6 +1,6 @@
-# PR planned: Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light
+# PR 22: Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light
 
-Status: planned
+Status: underway
 
 Branch: `feature/motion-polish`
 
