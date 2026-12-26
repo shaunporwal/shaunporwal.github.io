@@ -6,6 +6,7 @@ Short PR-specific plans and implementation records for the personal site.
 
 | Doc | Description |
 |-----|-------------|
+| [Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light](./planned-motion-polish.md) | Add four small CSS-only effects from an outside design review: page changes cross-fade, posts show a reading line, the post list dims the rows that the pointer… |
 | [PR 3: 3D Print Shop & Multi-Channel Sales Funnel](./3-3d-print-shop.md) | Add a static shop page backed by hosted Stripe checkout and cross-channel fulfillment |
 
 ### Archive
