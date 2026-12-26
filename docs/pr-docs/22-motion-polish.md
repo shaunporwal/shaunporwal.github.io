@@ -37,7 +37,7 @@ write the focused failing test before implementing changed behavior.
 - [x] Desktop: hover a post row on Home. Other rows dim. Leave the list: all rows full again.
 - [x] Desktop: move the pointer over a card. The accent edge is bright near the pointer only.
 - [x] macOS Reduce motion on: no fade, no reading line, full card edge on hover.
-- [ ] Phone 390 px: no change to layout. No dim stays after a tap.
+- [x] Phone 390 px: no change to layout. No dim stays after a tap.
 
 ## Verification
 
@@ -47,6 +47,9 @@ write the focused failing test before implementing changed behavior.
   - Reading line: `scaleX` is 0, 0.5 and 1 at the top, middle and end of a post. Reduced motion: `display: none`.
   - List focus: row opacity is 1 at rest, 0.5 for the other rows on hover and 1 again after the pointer leaves.
   - Card edge: the mask centre follows the pointer (`radial-gradient(220px at 60px 51px ...)`). Reduced motion: `none`. Screenshots in dark and light show the edge only near the pointer.
+- `ops site-check shots --long` (phone + desktop), Home and a post: pass. Phone tiles read one by one. The reading line is empty at the top and full at the end.
+- 360, 390, 820 and 1440 px, light + dark, Home, a post, About, Resume, Stuff: no sideways scroll, no page errors (48 checks).
+- The list dim sits inside the hover media query (test), so a tap on a phone cannot leave it on.
 
 ## Product Decisions
 
