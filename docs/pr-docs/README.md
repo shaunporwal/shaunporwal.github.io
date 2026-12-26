@@ -6,13 +6,13 @@ Short PR-specific plans and implementation records for the personal site.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 22: Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light](./22-motion-polish.md) | Add four small CSS-only effects from an outside design review: page changes cross-fade, posts show a reading line, the post list dims the rows that the pointer… |
 | [PR 3: 3D Print Shop & Multi-Channel Sales Funnel](./3-3d-print-shop.md) | Add a static shop page backed by hosted Stripe checkout and cross-channel fulfillment |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 22: Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light](./archive/22-motion-polish.md) | Add four small CSS-only effects from an outside design review: page changes cross-fade, posts show a reading line, the post list dims the rows that the pointer… |
 | [PR 21: Upgrade project license to MIT + No Capture](./archive/21-mitnc-1-1.md) | Upgrade project license. |
 | [PR 20: Adopt MIT + NO CLAUDE for project code](./archive/20-mitnc-license.md) | Relicense project code. |
 | [PR 19: Remove the Client Revenue Figure](./archive/19-drop-client-revenue-figure.md) | The resume page and PDF no longer state ChemInventory order volume; a test bars money amounts in the record |

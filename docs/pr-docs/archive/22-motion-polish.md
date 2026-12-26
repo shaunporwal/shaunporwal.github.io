@@ -1,6 +1,6 @@
 # PR 22: Motion Polish: Page Fade, Reading Line, List Focus, Card Edge Light
 
-Status: underway
+Status: done
 
 Branch: `feature/motion-polish`
 
@@ -74,4 +74,4 @@ write the focused failing test before implementing changed behavior.
 
 ## Related Docs
 
-- [PR 9: Alive Motion](./archive/9-alive-motion.md)
+- [PR 9: Alive Motion](./9-alive-motion.md)
