@@ -167,13 +167,15 @@ a {
   line-height: 1rem;
 }
 
-/* Header: sticky, with a hairline that fades in once the page scrolls. */
+/* Header: sticky, with a hairline that fades in once the page scrolls. Its own transition name holds it still while a
+   page change cross-fades the page below it. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--background);
   transition: box-shadow 200ms var(--ease-out);
+  view-transition-name: site-header;
 }
 
 .site-header::after {
@@ -188,6 +190,23 @@ a {
 
 .site-header[data-scrolled="true"]::after { opacity: 1; }
 .site-header[data-scrolled="true"] { box-shadow: var(--shadow-header); }
+
+/* The reading line: on a post (the only page with .page-meta), an accent line at the foot of the header grows with
+   the scroll. Only browsers with scroll timelines draw it. A page too short to scroll shows no line. */
+@supports (animation-timeline: scroll()) {
+  body:has(.page-meta) .site-header::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0 0;
+    height: 2px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+}
 
 .header-row {
   display: flex;
@@ -744,6 +763,7 @@ a {
   align-items: center;
   padding-block: 1.25rem;
   border-top: 1px solid var(--border);
+  transition: opacity 200ms var(--ease-out);
 }
 
 .post-date {
@@ -982,12 +1002,32 @@ a {
   }
 }
 
+@keyframes read {
+  to { transform: none; }
+}
+
+/* Page changes on the site cross-fade, only when the visitor allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 /* Hover effects run only where a pointer can hover, so a touch screen never keeps a hover state. */
 @media (hover: hover) and (pointer: fine) {
   .btn:hover,
   .card:hover { --glow: 1; }
 
   .hero:hover .hero-lit { opacity: 0.55; }
+
+  /* The accent edge of a card shows only near the pointer. --gx and --gy do not inherit, so the edge asks its card. */
+  .lift::after {
+    --gx: inherit;
+    --gy: inherit;
+    -webkit-mask-image: radial-gradient(var(--glow-size) circle at var(--gx) var(--gy), black, transparent);
+    mask-image: radial-gradient(var(--glow-size) circle at var(--gx) var(--gy), black, transparent);
+  }
+
+  /* The post list: the rows that the pointer is not on dim. A row that waits for its reveal stays hidden. */
+  .post-list:has(.post-row:hover) .post-row:not(:hover, [data-reveal="pending"]) { opacity: 0.5; }
 }
 
 @media (min-width: 640px) {
@@ -1084,7 +1124,8 @@ a {
 
   .site-header { position: static; }
   .menu-button,
-  .menu-panel { display: none; }
+  .menu-panel,
+  body:has(.page-meta) .site-header::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1105,7 +1146,14 @@ a {
   }
 
   .btn-sheen::after,
-  .hero-lit { display: none; }
+  .hero-lit,
+  body:has(.page-meta) .site-header::before { display: none; }
+
+  /* The card edge shows in full, as the pointer light is off. */
+  .lift::after {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 
   .curve-ping,
   .curve-model,

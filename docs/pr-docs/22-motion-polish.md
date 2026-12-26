@@ -19,25 +19,34 @@ write the focused failing test before implementing changed behavior.
 
 ### Tier 1 — Quick wins
 
-- [ ] Post list focus: where a pointer can hover, the rows that the pointer is not on dim. Rows that wait for their reveal stay hidden.
-- [ ] Card edge light: the accent edge of a card shows only near the pointer. Reduced motion shows the full edge, as before.
-- [ ] Tests in `tests/test_alive_css.py` for both.
+- [x] Post list focus: where a pointer can hover, the rows that the pointer is not on dim. Rows that wait for their reveal stay hidden.
+- [x] Card edge light: the accent edge of a card shows only near the pointer. Reduced motion shows the full edge, as before.
+- [x] Tests in `tests/test_alive_css.py` for both.
 
 ### Tier 2 — Integration
 
-- [ ] Page fade: same-site page changes cross-fade (`@view-transition`), only when the visitor allows motion. The header holds still.
-- [ ] Reading line: on a post, a 2 px accent line at the bottom of the header grows with scroll (`animation-timeline: scroll()`). Only browsers with scroll timelines show it. Reduced motion and print hide it.
-- [ ] Tests in `tests/test_alive_css.py` for both.
-- [ ] Update `docs/development.md` (Theme and motion).
+- [x] Page fade: same-site page changes cross-fade (`@view-transition`), only when the visitor allows motion. The header holds still.
+- [x] Reading line: on a post, a 2 px accent line at the bottom of the header grows with scroll (`animation-timeline: scroll()`). Only browsers with scroll timelines show it. Reduced motion and print hide it.
+- [x] Tests in `tests/test_alive_css.py` for both.
+- [x] Update `docs/development.md` (Theme and motion).
 
 ## Smoke Tests
 
-- [ ] Desktop Chrome: Home → About → Resume. Each change cross-fades. Header does not move.
-- [ ] Desktop: open a post, scroll. Accent line under the header grows to full width at the end.
-- [ ] Desktop: hover a post row on Home. Other rows dim. Leave the list: all rows full again.
-- [ ] Desktop: move the pointer over a card. The accent edge is bright near the pointer only.
-- [ ] macOS Reduce motion on: no fade, no reading line, full card edge on hover.
+- [x] Desktop Chrome: Home → About → Resume. Each change cross-fades. Header does not move.
+- [x] Desktop: open a post, scroll. Accent line under the header grows to full width at the end.
+- [x] Desktop: hover a post row on Home. Other rows dim. Leave the list: all rows full again.
+- [x] Desktop: move the pointer over a card. The accent edge is bright near the pointer only.
+- [x] macOS Reduce motion on: no fade, no reading line, full card edge on hover.
 - [ ] Phone 390 px: no change to layout. No dim stays after a tap.
+
+## Verification
+
+- `make test`: 485 tests pass. `tests/test_alive_css.py` has 9 new tests, which failed before the CSS change.
+- Chromium 156 (Playwright), 1440 px, dark + light, motion on + reduced:
+  - Page fade: 8 hops (Home, About, Stuff, Resume and back). With motion on, every `pagereveal` has a view transition that finishes. With reduced motion, none has one. Each page clicks its own link, because a Playwright click during a hop stops the transition. The still header is not measured in pixels. A test checks its transition name.
+  - Reading line: `scaleX` is 0, 0.5 and 1 at the top, middle and end of a post. Reduced motion: `display: none`.
+  - List focus: row opacity is 1 at rest, 0.5 for the other rows on hover and 1 again after the pointer leaves.
+  - Card edge: the mask centre follows the pointer (`radial-gradient(220px at 60px 51px ...)`). Reduced motion: `none`. Screenshots in dark and light show the edge only near the pointer.
 
 ## Product Decisions
 

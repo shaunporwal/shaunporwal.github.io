@@ -87,6 +87,13 @@ The theme matches `cheminventory.co`: the same neutrals, radius, easing and grid
 
 The pointer light, the raised buttons, the edge light on the Book a call button and the lit hero dots read the `glow-tint`, `glow-on-primary`, `sheen` and `shadow-*` tokens and the `glow-size`, `motion-glow`, `motion-follow` and `sheen-duration` tokens in `data/theme.json`. Hover effects sit inside `@media (hover: hover) and (pointer: fine)`. Reduced motion hides the edge light and the lit dots. `tests/test_alive_css.py` guards these rules.
 
+Four more effects use only CSS. `tests/test_alive_css.py` guards them too.
+
+- Page fade: a change to another page of the site cross-fades (`@view-transition`). It works only when the visitor allows motion. The header has its own transition name, so it holds still.
+- Reading line: on a post, a 2 px accent line at the foot of the header grows with the scroll (`animation-timeline: scroll(root)`). A post is the only page with `.page-meta`. Only browsers with scroll timelines draw the line. Reduced motion and print hide it.
+- List focus: when the pointer is on a post row, the other rows dim.
+- Card edge: the accent edge of a card shows only near the pointer. It reads the `--gx` and `--gy` of its card. Reduced motion shows the full edge.
+
 ## Work cards
 
 Each card on the home page leads with a picture, then the name and one line. The picture is the `picture` object of a project in `data/site.json`. `data/site.schema.json` declares it. `scripts/sync_home.py` stamps the cards into the `WORK` block of `site/index.html`. `scripts/lib_pictures.py` draws each picture by its `kind`:
